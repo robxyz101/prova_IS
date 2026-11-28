@@ -1,3 +1,4 @@
+
 # Compiled class file
 *.class
 
@@ -22,3 +23,41 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+# LaTeX source files
+*.tex
+
+# LaTeX images folder
+img/
+
+# LaTeX auxiliary files
+*.aux
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+*.lof
+*.lot
+*.nav
+*.snm
+*.vrb
+*.bcf
+*.run.xml
+*.xdv
+*.acn
+*.acr
+*.alg
+*.glg
+*.glo
+*.gls
+*.ist
+*.thm
+*.4ct
+*.4tc
+*.idv
+*.lg
+*.tmp
+*.xref
