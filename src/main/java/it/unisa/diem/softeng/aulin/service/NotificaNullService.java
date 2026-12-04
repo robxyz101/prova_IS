@@ -1,6 +1,5 @@
 package it.unisa.diem.softeng.aulin.service;
 
-import it.unisa.diem.softeng.aulin.model.EsitoInvio;
 import it.unisa.diem.softeng.aulin.model.Prenotazione;
 import java.util.List;
 
@@ -27,6 +26,7 @@ public class NotificaNullService implements NotificaService {
      * @brief Non esegue alcun invio di conferma.
      *
      * @param[in] prenotazioni Elenco delle prenotazioni confermate (ignorato).
+     *
      * @return Sempre {@link EsitoInvio#NON_ATTIVO}.
      */
     @Override
@@ -38,6 +38,7 @@ public class NotificaNullService implements NotificaService {
      * @brief Non esegue alcun invio di modifica.
      *
      * @param[in] prenotazioni Elenco delle prenotazioni modificate (ignorato).
+     *
      * @return Sempre {@link EsitoInvio#NON_ATTIVO}.
      */
     @Override
@@ -49,6 +50,7 @@ public class NotificaNullService implements NotificaService {
      * @brief Non esegue alcun invio di cancellazione.
      *
      * @param[in] prenotazioni Elenco delle prenotazioni cancellate (ignorato).
+     *
      * @return Sempre {@link EsitoInvio#NON_ATTIVO}.
      */
     @Override

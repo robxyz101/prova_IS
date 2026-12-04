@@ -70,23 +70,6 @@ public interface ArchivioDati {
     void setEdifici(List<Edificio> edifici);
 
     /**
-     * @brief Restituisce l'elenco corrente dei corsi registrati.
-     *
-     * @return Lista non modificabile dei corsi in memoria (vuota se assenti).
-     * @post Lo stato interno dell'archivio non viene modificato.
-     */
-    List<Corso> getCorsi();
-
-    /**
-     * @brief Sostituisce l'elenco dei corsi in memoria.
-     *
-     * @param[in] corsi Nuova lista di corsi da memorizzare.
-     * @pre corsi != null e nessun elemento è null.
-     * @post L'archivio in memoria contiene una copia difensiva della lista fornita.
-     */
-    void setCorsi(List<Corso> corsi);
-
-    /**
      * @brief Restituisce l'elenco completo di tutte le prenotazioni (singole e ricorrenti).
      *
      * @return Lista non modificabile di tutte le prenotazioni in memoria.
@@ -170,6 +153,16 @@ public interface ArchivioDati {
      * @throws ArchivioException Se si verifica un errore durante la scrittura o la sostituzione del file.
      */
     void salva() throws ArchivioException;
+
+    /**
+     * @brief Persiste in modo atomico lo stato delle impostazioni correnti.
+     *
+     * @post Le impostazioni salvate persistente riflette integralmente lo stato corrente in memoria.
+     *       In caso di errore l'archivio persistente precedente resta integro e invariato.
+     *
+     * @throws ArchivioException Se si verifica un errore durante la scrittura o la sostituzione del file.
+     */
+    void salvaImpostazioni() throws ArchivioException;
 
     /**
      * @brief Carica l'archivio dalla sorgente persistente all'avvio dell'applicazione.

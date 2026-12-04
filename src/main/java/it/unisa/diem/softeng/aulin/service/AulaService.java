@@ -1,6 +1,7 @@
 package it.unisa.diem.softeng.aulin.service;
 
 import it.unisa.diem.softeng.aulin.model.Aula;
+import it.unisa.diem.softeng.aulin.model.Edificio;
 import it.unisa.diem.softeng.aulin.model.ValidazioneException;
 import it.unisa.diem.softeng.aulin.storage.ArchivioDati;
 import it.unisa.diem.softeng.aulin.storage.ArchivioException;
@@ -47,7 +48,7 @@ public class    AulaService {
      *
      * @param[in] codice Codice identificativo univoco dell'aula.
      * @param[in] nome Denominazione descrittiva dell'aula.
-     * @param[in] edificio Nome dell'edificio in cui si trova l'aula.
+     * @param[in] edificio Edificio in cui si trova l'aula.
      * @param[in] piano Piano o livello dell'edificio.
      * @param[in] capienza Numero massimo di posti disponibili (> 0).
      *
@@ -62,7 +63,7 @@ public class    AulaService {
      * @throws ValidazioneException Se i dati non sono validi, il codice è duplicato o l'edificio non è registrato.
      * @throws ArchivioException Se il salvataggio dell'archivio fallisce.
      */
-    public Aula aggiungiAula(String codice, String nome, String edificio,
+    public Aula aggiungiAula(String codice, String nome, Edificio edificio,
                              String piano, int capienza) throws ArchivioException {
         return null;
     }
@@ -73,7 +74,7 @@ public class    AulaService {
      * @param[in] codiceOriginale Codice identificativo corrente dell'aula da modificare.
      * @param[in] codice Nuovo codice identificativo dell'aula.
      * @param[in] nome Nuova denominazione dell'aula.
-     * @param[in] edificio Nuovo nome dell'edificio.
+     * @param[in] edificio Nuovo edificio.
      * @param[in] piano Nuovo piano dell'edificio.
      * @param[in] capienza Nuova capienza massima (> 0).
      *
@@ -88,7 +89,7 @@ public class    AulaService {
      * @throws ArchivioException Se il salvataggio dell'archivio fallisce.
      */
     public void modificaAula(String codiceOriginale, String codice, String nome,
-                             String edificio, String piano, int capienza) throws ArchivioException {
+                             Edificio edificio, String piano, int capienza) throws ArchivioException {
     }
 
     /**

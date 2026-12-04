@@ -1,6 +1,5 @@
 package it.unisa.diem.softeng.aulin.service;
 
-import it.unisa.diem.softeng.aulin.model.EsitoInvio;
 import it.unisa.diem.softeng.aulin.model.Prenotazione;
 import it.unisa.diem.softeng.aulin.storage.ArchivioDati;
 import java.util.List;
@@ -18,6 +17,7 @@ import java.util.List;
  *
  * @invariant archivio != null
  * @invariant mittenteSistema != null && !mittenteSistema.trim().isEmpty()
+ *
  * @see NotificaService
  * @see ArchivioDati
  */
@@ -37,8 +37,10 @@ public class NotificaMailService implements NotificaService {
      *
      * @param[in] archivio Archivio dati da cui leggere dinamicamente lo stato di attivazione delle notifiche.
      * @param[in] mittenteSistema Indirizzo e-mail di sistema utilizzato come mittente delle comunicazioni.
+     *
      * @pre archivio != null
      * @pre mittenteSistema != null && !mittenteSistema.trim().isEmpty()
+     *
      * @post Il servizio è pronto a inviare notifiche SMTP e non ha alcun invio fallito in sospeso.
      */
     public NotificaMailService(ArchivioDati archivio, String mittenteSistema) {
@@ -54,9 +56,12 @@ public class NotificaMailService implements NotificaService {
      * Per una serie ricorrente la data di termine riportata nel corpo è la data dell'ultima occorrenza.
      *
      * @param[in] prenotazioni Elenco non vuoto delle prenotazioni confermate.
+     *
      * @pre prenotazioni != null && !prenotazioni.isEmpty()
+     *
      * @return {@link EsitoInvio#INVIATO} se recapitata, {@link EsitoInvio#FALLITO} in caso di errore SMTP,
      *         {@link EsitoInvio#NON_ATTIVO} se l'invio è disattivato.
+     *
      * @post In caso di fallimento il messaggio preparato è salvato per un successivo {@link #reinviaNotifica()}.
      */
     @Override
@@ -68,9 +73,12 @@ public class NotificaMailService implements NotificaService {
      * @brief Invia un'e-mail di notifica modifica al docente per le prenotazioni aggiornate.
      *
      * @param[in] prenotazioni Elenco non vuoto delle prenotazioni modificate.
+     *
      * @pre prenotazioni != null && !prenotazioni.isEmpty()
+     *
      * @return {@link EsitoInvio#INVIATO} se recapitata, {@link EsitoInvio#FALLITO} in caso di errore SMTP,
      *         {@link EsitoInvio#NON_ATTIVO} se l'invio è disattivato.
+     *
      * @post In caso di fallimento il messaggio preparato è salvato per un successivo {@link #reinviaNotifica()}.
      */
     @Override
@@ -82,9 +90,12 @@ public class NotificaMailService implements NotificaService {
      * @brief Invia un'e-mail di notifica cancellazione al docente per le prenotazioni eliminate.
      *
      * @param[in] prenotazioni Elenco non vuoto delle prenotazioni cancellate.
+     *
      * @pre prenotazioni != null && !prenotazioni.isEmpty()
+     *
      * @return {@link EsitoInvio#INVIATO} se recapitata, {@link EsitoInvio#FALLITO} in caso di errore SMTP,
      *         {@link EsitoInvio#NON_ATTIVO} se l'invio è disattivato.
+     *
      * @post In caso di fallimento il messaggio preparato è salvato per un successivo {@link #reinviaNotifica()}.
      */
     @Override
@@ -97,6 +108,7 @@ public class NotificaMailService implements NotificaService {
      *
      * @return {@link EsitoInvio#INVIATO} se il reinvio riesce, {@link EsitoInvio#FALLITO} se l'errore persiste,
      *         {@link EsitoInvio#NON_ATTIVO} se le notifiche sono disattivate o non esiste alcun invio fallito.
+     *
      * @post Se l'invio riesce, {@code ultimoInvioFallito} viene azzerato (impostato a null).
      */
     @Override

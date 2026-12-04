@@ -25,22 +25,21 @@ import java.util.*;
  */
 public class ArchivioFile implements ArchivioDati {
 
+    private static final int VERSIONE_FORMATO = 1;
+    private static final ObjectMapper MAPPER = new ObjectMapper();
+    private static final Comparator<Prenotazione> PER_ORARIO =
+            Comparator.comparing(Prenotazione::getOrarioInizio);
+
     private final Path percorsoFile;
-    private List<Docente> docenti;
-    private List<Aula> aule;
-    private List<Edificio> edifici;
-    private List<Corso> corsi;
-    private List<Prenotazione> prenotazioni;
-    private Impostazioni impostazioni;
-
-    /** @brief Indice in memoria delle prenotazioni raggruppate per data (non serializzato su file). */
-    private final NavigableMap<LocalDate, List<Prenotazione>> prenotazioniPerData;
-
-    /** @brief Indice in memoria delle prenotazioni ricorrenti raggruppate per identificativo di serie (non serializzato su file). */
-    private final Map<String, List<Prenotazione>> prenotazioniPerSerie;
-
-    /** @brief Indice in memoria delle prenotazioni indicizzate per identificativo univoco (non serializzato su file). */
-    private final Map<String, Prenotazione> prenotazioniPerId;
+    private final Path percorsoImpostazioni;
+    private List<Docente> docenti = new ArrayList<>();
+    private List<Aula> aule = new ArrayList<>();
+    private List<Edificio> edifici = new ArrayList<>();
+    private List<Prenotazione> prenotazioni = new ArrayList<>();
+    private final NavigableMap<LocalDate, List<Prenotazione>> prenotazioniPerData = new TreeMap<>();
+    private final Map<String, List<Prenotazione>> prenotazioniPerSerie = new HashMap<>();
+    private final Map<String, Prenotazione> prenotazioniPerId = new HashMap<>();
+    private Impostazioni impostazioni = new Impostazioni();
 
     /**
      * @brief Inizializza un'istanza di ArchivioFile associata al percorso e agli indici specificati.

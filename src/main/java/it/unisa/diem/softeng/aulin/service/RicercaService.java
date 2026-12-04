@@ -18,6 +18,7 @@ import java.util.Optional;
  * filtri combinati sulle prenotazioni (UC12) e consultazione per periodo a supporto della dashboard (UC13).
  *
  * @invariant archivio != null
+ *
  * @see ArchivioDati
  * @see Prenotazione
  * @see Aula
@@ -30,7 +31,9 @@ public class RicercaService {
      * @brief Costruisce il servizio di ricerca iniettando l'archivio dati.
      *
      * @param[in] archivio Astrazione dell'archivio dati da interrogare in sola lettura.
+     *
      * @pre archivio != null
+     *
      * @post Il servizio opera sull'archivio fornito.
      */
     public RicercaService(ArchivioDati archivio) {
@@ -44,7 +47,9 @@ public class RicercaService {
      * tutti i docenti registrati ordinati per cognome e nome.
      *
      * @param[in] query Testo di ricerca per cognome o indirizzo e-mail (facoltativo).
+     *
      * @return Lista dei docenti corrispondenti ai criteri (vuota se nessun riscontro).
+     *
      * @post Nessun dato dell'archivio viene modificato.
      */
     public List<Docente> cercaDocenti(String query) {
@@ -60,9 +65,13 @@ public class RicercaService {
      * @param[in] nome Nome o parte del nome dell'aula da cercare (facoltativo, può essere null).
      * @param[in] codice Codice o parte del codice dell'aula da cercare (facoltativo, può essere null).
      * @param[in] capienzaMinima Soglia minima di posti richiesti (facoltativo, può essere null).
+     *
      * @pre capienzaMinima == null || capienzaMinima > 0
+     *
      * @return Lista delle aule che soddisfano tutti i criteri valorizzati (vuota se nessun riscontro).
+     *
      * @post Nessun dato dell'archivio viene modificato.
+     *
      * @throws ValidazioneException Se capienzaMinima è valorizzata con un valore <= 0.
      */
     public List<Aula> cercaAule(String nome, String codice, Integer capienzaMinima) {
@@ -82,10 +91,14 @@ public class RicercaService {
      * @param[in] capienzaMin Capienza minima richiesta (facoltativo, può essere null).
      * @param[in] edificio Nome dell'edificio su cui filtrare (facoltativo, può essere null).
      * @param[in] piano Piano dell'edificio su cui filtrare (facoltativo, può essere null).
+     *
      * @pre data != null && inizio != null && fine != null && fine.isAfter(inizio)
      * @pre capienzaMin == null || capienzaMin > 0
+     *
      * @return Lista delle aule disponibili che rispettano i filtri (vuota se nessuna aula è libera).
+     *
      * @post Nessun dato dell'archivio viene modificato.
+     *
      * @throws ValidazioneException Se data/orari sono nulli, fine non è successiva a inizio o capienzaMin <= 0.
      */
     public List<Aula> trovaAuleDisponibili(LocalDate data, LocalTime inizio, LocalTime fine,
@@ -106,10 +119,14 @@ public class RicercaService {
      * @param[in] capienzaRichiesta Capienza minima desiderata (facoltativo, può essere null).
      * @param[in] edificio Filtro opzionale sull'edificio (può essere null).
      * @param[in] piano Filtro opzionale sul piano (può essere null).
+     *
      * @pre data != null && inizio != null && fine != null && fine.isAfter(inizio)
      * @pre capienzaRichiesta == null || capienzaRichiesta > 0
+     *
      * @return {@link Optional} contenente l'aula ottimale se disponibile, oppure {@link Optional#empty()} se non esistono aule libere.
+     *
      * @post Nessun dato dell'archivio viene modificato.
+     *
      * @throws ValidazioneException Se data/orari non sono validi o capienzaRichiesta <= 0.
      */
     public Optional<Aula> proponiAulaOttimale(LocalDate data, LocalTime inizio, LocalTime fine,
@@ -127,10 +144,14 @@ public class RicercaService {
      * @param[in] data Giorno di interesse.
      * @param[in] inizio Orario di inizio della fascia da controllare.
      * @param[in] fine Orario di fine della fascia da controllare.
+     *
      * @pre codiceAula != null && !codiceAula.trim().isEmpty()
      * @pre data != null && inizio != null && fine != null && fine.isAfter(inizio)
+     *
      * @return Lista delle prenotazioni sovrapposte ordinate per orario di inizio (vuota se l'aula è libera).
+     *
      * @post Nessun dato dell'archivio viene modificato.
+     *
      * @throws ValidazioneException Se codiceAula è nullo/vuoto oppure data/orari non sono validi.
      */
     public List<Prenotazione> trovaOccupazioniAula(String codiceAula, LocalDate data,
@@ -148,9 +169,13 @@ public class RicercaService {
      * @param[in] emailDocente E-mail del docente su cui filtrare (facoltativo, può essere null).
      * @param[in] daData Estremo inferiore dell'intervallo di date, incluso (facoltativo, può essere null).
      * @param[in] aData Estremo superiore dell'intervallo di date, incluso (facoltativo, può essere null).
+     *
      * @pre Se entrambi daData e aData sono non nulli, !aData.isBefore(daData).
+     *
      * @return Lista delle prenotazioni corrispondenti ai filtri, ordinate per data e ora di inizio crescenti.
+     *
      * @post Nessun dato dell'archivio viene modificato.
+     *
      * @throws ValidazioneException Se daData e aData sono entrambi valorizzati e aData precede daData.
      */
     public List<Prenotazione> filtraPrenotazioni(String codiceAula, String emailDocente,
@@ -167,9 +192,13 @@ public class RicercaService {
      * @param[in] aData Data di fine del periodo (inclusa).
      * @param[in] codiceAula Filtro opzionale sul codice dell'aula (può essere null).
      * @param[in] edificio Filtro opzionale sul nome dell'edificio (può essere null).
+     *
      * @pre daData != null && aData != null && !aData.isBefore(daData)
+     *
      * @return Lista delle prenotazioni del periodo che soddisfano i filtri, ordinate per data e ora di inizio crescenti.
+     *
      * @post Nessun dato dell'archivio viene modificato.
+     *
      * @throws ValidazioneException Se daData o aData sono nulli oppure aData precede daData.
      */
     public List<Prenotazione> getPrenotazioniPerPeriodo(LocalDate daData, LocalDate aData,
