@@ -9,7 +9,6 @@ package it.unisa.diem.softeng.aulin.model;
  *
  * @invariant getCampo() != null
  * @see Aula
- * @see Corso
  * @see Docente
  * @see Edificio
  * @see Prenotazione
@@ -21,8 +20,10 @@ public class ValidazioneException extends RuntimeException {
      *
      * @param[in] campo Nome identificativo del campo che ha violato il vincolo.
      * @param[in] messaggio Descrizione del vincolo violato destinata all'operatore.
+     *
      * @pre campo != null && !campo.isBlank()
      * @pre messaggio != null && !messaggio.isBlank()
+     *
      * @post getCampo() restituisce il nome del campo normalizzato e getMessage() il messaggio.
      */
     public ValidazioneException(String campo, String messaggio) {

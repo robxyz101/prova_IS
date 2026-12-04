@@ -20,7 +20,7 @@ import java.util.List;
  * @see ArchivioDati
  * @see RiferimentoPendenteException
  */
-public class AulaService {
+public class    AulaService {
 
     private final ArchivioDati archivio;
 

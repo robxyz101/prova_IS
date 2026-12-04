@@ -32,8 +32,8 @@ public class Formati {
      * @post Ritorna la stringa formattata
      * @throws ValidazioneException Se string è null.
      */
-    public static String formattaString(String string){
-        return  string;
+    public static String formattaString(String stringa){
+        return  stringa;
     }
 
 }
